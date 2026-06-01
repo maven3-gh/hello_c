@@ -3,3 +3,13 @@ bin/
 *.o
 *.exe
 *.d
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/

@@ -4,11 +4,12 @@ TARGET  := hello_c
 SRCDIR  := src
 OBJDIR  := obj
 BINDIR  := bin
+PYTHON  := .venv\Scripts\python.exe
 
 SRCS    := $(wildcard $(SRCDIR)/*.c)
 OBJS    := $(patsubst $(SRCDIR)/%.c, $(OBJDIR)/%.o, $(SRCS))
 
-.PHONY: all clean run debug
+.PHONY: all clean run debug py py-run venv
 
 all: $(BINDIR)/$(TARGET)
 
@@ -26,6 +27,14 @@ run: all
 
 debug: all
 	gdb ./$(BINDIR)/$(TARGET)
+
+venv:
+	python -m venv .venv
+
+py: $(PYTHON)
+	$(PYTHON) $(SRCDIR)/hello.py
+
+py-run: py
 
 clean:
 	if exist $(OBJDIR) rd /s /q $(OBJDIR)
